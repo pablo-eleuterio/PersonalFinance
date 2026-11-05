@@ -47,13 +47,26 @@ As decisões arquiteturais estão documentadas em [Arquitetura de Software](docs
 
 
 ## Status do Projeto 🚧
-**Em desenvolvimento — início da implementação.**
 
-A etapa de planejamento e modelagem foi concluída, incluindo requisitos, regras de negócio, casos de uso, fluxogramas, MER, DER, protótipos e arquitetura inicial.
+**Em desenvolvimento — implementação do backend iniciada.**
 
-O projeto está entrando na fase de implementação, que será realizada incrementalmente, seguindo a ordem dos protótipos.
+A etapa inicial de planejamento e modelagem foi concluída, incluindo requisitos, regras de negócio, casos de uso, fluxogramas, MER, DER, protótipos e arquitetura inicial.
 
-Cada funcionalidade será desenvolvida de ponta a ponta, contemplando frontend, backend, banco de dados, integração e testes.
+### Funcionalidades implementadas 
+
+- Cadastro de usuários por meio de API REST.
+- Persistência dos usuários no MySQL.
+- Criptografia de senhas com BCrypt.
+- Validação de dados e verificação de e-mails e telefones já cadastrados.
+- Tratamento de exceções com respostas HTTP apropriadas.
+- Testes manuais da API utilizando Postman.
+
+### Próximas etapas 
+
+- Implementação da autenticação e login.
+- Desenvolvimento da interface de cadastro e login.
+- Integração entre frontend e backend.
+- Implementação de testes automatizados.
 
 ## Documentação 📚
 
