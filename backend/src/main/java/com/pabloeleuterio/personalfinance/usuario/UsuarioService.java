@@ -1,0 +1,60 @@
+package com.pabloeleuterio.personalfinance.usuario;
+
+import jakarta.validation.constraints.Email;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import com.pabloeleuterio.personalfinance.usuario.dto.CadastroUsuarioRequest;
+
+@Service
+public class UsuarioService {
+
+    private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    public UsuarioService(UsuarioRepository usuarioRepository,
+                          PasswordEncoder passwordEncoder){
+        this.usuarioRepository = usuarioRepository;
+        this.passwordEncoder = passwordEncoder;
+
+    }
+
+    private void validaContato(String contato){
+        boolean email = contato.contains("@");
+
+        if (email){
+            boolean formatoValido = contato.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
+            if (!formatoValido){
+                throw new IllegalArgumentException("Informe um e-mail ou telefone válido!");
+            }
+            if (usuarioRepository.existsByEmail(contato)){
+                throw new IllegalArgumentException("E-mail já cadastrado!");
+            }
+        }else{
+            boolean formatoValido = contato.matches("\\d{11}");
+            if (!formatoValido){
+                throw new IllegalArgumentException("Informe um e-mail ou telefone válido!");
+            }
+            if (usuarioRepository.existsByTelefone(contato)){
+                throw new IllegalArgumentException("Telefone já cadastrado!");
+            }
+        }
+    }
+
+    public void cadastrar(CadastroUsuarioRequest dados){
+        validaContato(dados.contato());
+        String senhaCriptografada = passwordEncoder.encode(dados.senha());
+
+        String email = dados.contato().contains("@") ? dados.contato() : null;
+        String telefone = dados.contato().contains("@") ? null : dados.contato();
+
+        Usuario usuario = new Usuario(
+                dados.nome(),
+                email,
+                telefone,
+                senhaCriptografada
+
+        );
+
+        usuarioRepository.save(usuario);
+    }
+}
