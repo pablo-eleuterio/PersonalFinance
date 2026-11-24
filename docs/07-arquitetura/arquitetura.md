@@ -6,17 +6,15 @@ O Personal Finance será uma aplicação web Full Stack, desenvolvida com arquit
 O frontend e o backend serão independentes e se comunicarão por meio de uma API REST.
 
 ## 2. Tecnologias
-| Categoria      | Tecnologia                   |
-| -------------- | ---------------------------- |
-| Backend        | Java 21, Spring Boot e Maven |
-| Frontend       | React e TypeScript           |
-| Banco de Dados | MySQL                        |
-| Persistência   | Spring Data JPA              |
-| Migrações      | Flyway                       |
-| Segurança      | Spring Security              |
-| Testes         | JUnit e Mockito              |
-| Versionamento  | Git e GitHub                 |
-| Infraestrutura | Docker e GitHub Actions      |
+Até o momento, estou utilizando as seguintes tecnologias no desenvolvimento do projeto:
+
+- **Backend:** Java 21, Spring Boot e Maven.
+- **Banco de dados:** MySQL, Spring Data JPA e Flyway.
+- **Segurança:** Spring Security e BCrypt.
+- **Versionamento:** Git e GitHub.
+
+Para as próximas etapas, pretendo utilizar React e TypeScript no frontend, JUnit e Mockito para os testes automatizados e, futuramente, Docker e GitHub Actions.
+
 
 Docker e GitHub Actions serão implementados em etapas posteriores.
 

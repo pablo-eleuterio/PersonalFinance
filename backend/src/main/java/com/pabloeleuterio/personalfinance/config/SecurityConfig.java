@@ -18,9 +18,9 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain (HttpSecurity http) throws Exception{
-        http.authorizeHttpRequests(auth -> auth.requestMatchers(HttpMethod.POST, "/usuarios").permitAll().anyRequest().authenticated());
+        http.authorizeHttpRequests(auth -> auth.requestMatchers(HttpMethod.POST, "/usuarios", "/usuarios/login").permitAll().anyRequest().authenticated());
 
-        http.csrf(csrf -> csrf.ignoringRequestMatchers(request -> request.getMethod().equals("POST") && request.getServletPath().equals("/usuarios")));
+        http.csrf(csrf -> csrf.ignoringRequestMatchers(request -> request.getMethod().equals("POST") && (request.getServletPath().equals("/usuarios") || request.getServletPath().equals("/usuarios/login") )));
 
         return http.build();
     }

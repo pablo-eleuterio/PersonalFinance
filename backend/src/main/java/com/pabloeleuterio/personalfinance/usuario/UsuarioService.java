@@ -1,9 +1,13 @@
 package com.pabloeleuterio.personalfinance.usuario;
 
+import com.pabloeleuterio.personalfinance.exception.CredenciaisInvalidasException;
+import com.pabloeleuterio.personalfinance.usuario.dto.LoginUsuarioRequest;
 import jakarta.validation.constraints.Email;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.pabloeleuterio.personalfinance.usuario.dto.CadastroUsuarioRequest;
+
+import java.util.Optional;
 
 @Service
 public class UsuarioService {
@@ -52,9 +56,26 @@ public class UsuarioService {
                 email,
                 telefone,
                 senhaCriptografada
-
         );
-
         usuarioRepository.save(usuario);
+    }
+
+    public void login(LoginUsuarioRequest dados){
+        Optional<Usuario> usuario;
+        if(dados.contato().contains("@")){
+            usuario = usuarioRepository.findByEmail(dados.contato());
+        }else{
+            usuario = usuarioRepository.findByTelefone(dados.contato());
+        }
+
+        if (usuario.isPresent()){
+            Usuario usuarioEncontrado = usuario.get();
+            boolean senhaCorreta = passwordEncoder.matches(dados.senha(), usuarioEncontrado.getSenha());
+            if (!senhaCorreta){
+                throw new CredenciaisInvalidasException("Login ou senha incorretos!!");
+            }
+        }else{
+            throw new CredenciaisInvalidasException("Login ou senha incorretos!!");
+        }
     }
 }

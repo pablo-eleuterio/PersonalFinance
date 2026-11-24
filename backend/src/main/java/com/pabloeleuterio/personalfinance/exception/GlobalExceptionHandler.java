@@ -18,4 +18,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> tratarCampoInvalido(MethodArgumentNotValidException ex){
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Campo inválido");
     }
+
+    @ExceptionHandler(CredenciaisInvalidasException.class)
+    public ResponseEntity<String> credenciaisInvalidas(CredenciaisInvalidasException ex){
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(ex.getMessage());
+    }
 }
