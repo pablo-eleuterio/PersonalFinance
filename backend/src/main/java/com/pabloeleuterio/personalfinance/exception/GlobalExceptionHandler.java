@@ -9,18 +9,34 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<String> tratarArgumentoInvalido(IllegalArgumentException ex){
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
-    }
-
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<String> tratarCampoInvalido(MethodArgumentNotValidException ex){
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Campo inválido");
+        var erro = ex.getBindingResult().getFieldError();
+
+        if(erro == null){
+            return ResponseEntity.badRequest().body("Dados inválidos");
+        }
+
+        var campo = erro.getField();
+        var mensagem = erro.getDefaultMessage();
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(campo+ ": " + mensagem);
     }
 
     @ExceptionHandler(CredenciaisInvalidasException.class)
     public ResponseEntity<String> credenciaisInvalidas(CredenciaisInvalidasException ex){
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(ex.getMessage());
     }
+
+    @ExceptionHandler(ContatoInvalidoException.class)
+    public ResponseEntity<String> contatoInvalido(ContatoInvalidoException ex){
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(ContatoJaCadastradoException.class)
+    public ResponseEntity<String> contatoCadastrado(ContatoJaCadastradoException ex){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+    }
 }
+
+
