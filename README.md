@@ -74,7 +74,7 @@ A etapa inicial de planejamento e modelagem foi concluída, incluindo requisitos
 
 - **Busca de usuários:** optei por consultar o banco diretamente, evitando uma segunda consulta apenas para verificar se o usuário existe.
 
-- **Tratamento de erros:** decidi separar os erros de credenciais dos erros de validação, para retornar respostas HTTP mais adequadas a cada situação.
+- **Tratamento de erros:** Adotei exceções específicas para diferenciar erros de validação, autenticação e conflitos de cadastro de falhas internas inesperadas.
 
 
 ### Próximas etapas
